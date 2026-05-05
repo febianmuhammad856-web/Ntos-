@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMKM Jaya — Produk Lokal Berkualitas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & ROOT ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #5c6bc0;
+  --primary-dark: #3949ab;
+  --primary-light: #7986cb;
+  --accent: #ff6b6b;
+  --accent-hover: #ff5252;
+  --purple-soft: #ede7f6;
+  --purple-mid: #b39ddb;
+  --bg: #f4f3ff;
+  --bg-white: #ffffff;
+  --text: #1a1a2e;
+  --text-mid: #4a4a6a;
+  --text-light: #8888aa;
+  --border: #e0ddf7;
+  --shadow: 0 8px 32px rgba(92,107,192,0.12);
+  --shadow-hover: 0 20px 48px rgba(92,107,192,0.22);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== PRELOADER ===== */
+#preloader {
+  position: fixed; inset: 0;
+  background: var(--primary-dark);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#preloader.hide { opacity: 0; visibility: hidden; }
+.loader-ring {
+  width: 56px; height: 56px;
+  border: 4px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== HEADER ===== */
+header {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0;
+  transition: var(--transition);
+}
+header.scrolled {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 2px 24px rgba(92,107,192,0.1);
+}
+header.scrolled .logo { color: var(--primary-dark); }
+header.scrolled .nav-links a { color: var(--text-mid); }
+header.scrolled .nav-links a:hover { color: var(--primary); }
+header.scrolled .cart-btn { color: var(--primary); border-color: var(--primary); }
+header.scrolled .hamburger span { background: var(--text); }
+
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px;
+  max-width: 1200px; margin: 0 auto;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem; font-weight: 900;
+  color: white;
+  letter-spacing: -0.5px;
+  transition: var(--transition);
+}
+.logo span { color: #ffb3b3; }
+
+.nav-links { display: flex; list-style: none; gap: 2rem; }
+.nav-links a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-weight: 500; font-size: 0.95rem;
+  position: relative;
+  transition: var(--transition);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--accent);
+  transition: var(--transition);
+}
+.nav-links a:hover::after { width: 100%; }
+
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+
+.cart-btn {
+  position: relative;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.9rem; font-weight: 600;
+  display: flex; align-items: center; gap: 6px;
+  transition: var(--transition);
+}
+.cart-btn:hover { background: rgba(255,255,255,0.25); }
+.cart-count {
+  background: var(--accent);
+  color: white;
+  font-size: 0.7rem; font-weight: 700;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  animation: pop 0.3s ease;
+}
+@keyframes pop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4)} }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2.5px; background: white; border-radius: 2px; transition: var(--transition); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #3949ab 0%, #5c6bc0 40%, #7c4dff 100%);
+  display: flex; align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: float 8s ease-in-out infinite;
+}
+.hero-blob-1 { width: 400px; height: 400px; background: rgba(255,107,107,0.2); top: -100px; right: -50px; animation-delay: 0s; }
+.hero-blob-2 { width: 300px; height: 300px; background: rgba(179,157,219,0.25); bottom: -80px; left: 10%; animation-delay: 3s; }
+.hero-blob-3 { width: 200px; height: 200px; background: rgba(124,77,255,0.3); top: 30%; right: 20%; animation-delay: 5s; }
+@keyframes float { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-30px) scale(1.05)} }
+
+.hero-content {
+  position: relative; z-index: 1;
+  text-align: center;
+  color: white;
+  animation: fadeUp 0.8s ease both;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(8px);
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.85rem; font-weight: 500;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+.hero h1 span { color: #ffb3b3; }
+.hero p {
+  font-size: 1.1rem;
+  opacity: 0.85;
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+.hero-btns {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700; font-size: 1rem;
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 8px;
+  border: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255,107,107,0.4); }
+.btn-ghost {
+  background: rgba(255,255,255,0.12);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600; font-size: 1rem;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.22); }
+
+.hero-stats {
+  display: flex; justify-content: center; gap: 3rem;
+  margin-top: 4rem;
+  animation: fadeUp 0.8s 0.5s ease both;
+}
+.stat { text-align: center; }
+.stat-num { font-family: 'Playfair Display',serif; font-size: 2rem; font-weight: 700; }
+.stat-label { font-size: 0.8rem; opacity: 0.7; margin-top: 2px; }
+
+/* ===== SECTION HEADERS ===== */
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-tag {
+  display: inline-block;
+  background: var(--purple-soft);
+  color: var(--primary);
+  font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  padding: 5px 14px; border-radius: 50px;
+  margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+.section-sub { color: var(--text-light); margin-top: 0.6rem; font-size: 1rem; }
+
+/* ===== SEARCH & FILTER ===== */
+.search-filter-bar {
+  background: white;
+  padding: 28px 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 2.5rem;
+  display: flex; flex-direction: column; gap: 1.2rem;
+}
+.search-wrap {
+  position: relative; display: flex; align-items: center;
+}
+.search-icon {
+  position: absolute; left: 16px;
+  color: var(--text-light);
+  width: 18px;
+}
+#searchInput {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem; font-family: inherit;
+  transition: var(--transition);
+  background: var(--bg);
+}
+#searchInput:focus { outline: none; border-color: var(--primary); background: white; }
+
+.filter-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.chip {
+  padding: 7px 18px;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: white;
+  color: var(--text-mid);
+  font-size: 0.88rem; font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.chip:hover, .chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.sort-row {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.results-count { color: var(--text-light); font-size: 0.9rem; }
+.results-count span { color: var(--primary); font-weight: 700; }
+
+#sortSelect {
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem; font-family: inherit;
+  background: white; cursor: pointer;
+}
+#sortSelect:focus { outline: none; border-color: var(--primary); }
+
+/* ===== PRODUCTS SECTION ===== */
+.products { padding: 80px 0; }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.8rem;
+}
+
+.product-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+  animation: fadeUp 0.5s ease both;
+}
+.product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+
+.product-img-wrap {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+.product-emoji-bg {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .product-emoji-bg { transform: scale(1.12); }
+
+.product-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--accent);
+  color: white; font-size: 0.72rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 50px;
+}
+.product-badge.new { background: #43a047; }
+.product-badge.popular { background: #fb8c00; }
+
+.wishlist-btn {
+  position: absolute; top: 10px; right: 10px;
+  background: white;
+  border: none; border-radius: 50%;
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  transition: var(--transition);
+  opacity: 0;
+}
+.product-card:hover .wishlist-btn { opacity: 1; }
+.wishlist-btn.active { opacity: 1; }
+.wishlist-btn:hover { transform: scale(1.1); }
+
+/* Thumbnail gallery strip */
+.thumb-strip {
+  display: flex; gap: 4px; padding: 6px 8px;
+  background: #f8f7ff;
+}
+.thumb {
+  width: 36px; height: 36px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+.thumb.active { border-color: var(--primary); background: var(--purple-soft); }
+
+.product-info { padding: 1.2rem; }
+.product-category { font-size: 0.75rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.product-name { font-size: 1.1rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.product-desc { font-size: 0.88rem; color: var(--text-light); line-height: 1.5; margin-bottom: 10px; }
+
+.stars { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+.star { color: #ffc107; font-size: 0.85rem; }
+.star.empty { color: #ddd; }
+.rating-count { font-size: 0.8rem; color: var(--text-light); }
+
+.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.product-price { font-size: 1.2rem; font-weight: 700; color: var(--primary-dark); }
+.product-price-old { font-size: 0.8rem; text-decoration: line-through; color: var(--text-light); margin-left: 4px; }
+
+.add-cart-btn {
+  background: var(--primary);
+  color: white; border: none;
+  padding: 8px 16px; border-radius: var(--radius-sm);
+  font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; gap: 5px;
+}
+.add-cart-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
+.add-cart-btn.added { background: #43a047; }
+
+.no-results {
+  text-align: center; padding: 4rem;
+  color: var(--text-light); font-size: 1.1rem;
+  display: none;
+}
+
+/* ===== PRODUCT MODAL (Detail) ===== */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(20,18,50,0.65);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 20px;
+  animation: fadeOverlay 0.3s ease;
+}
+@keyframes fadeOverlay { from{opacity:0} to{opacity:1} }
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: white;
+  border-radius: 20px;
+  max-width: 860px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  animation: slideModal 0.4s cubic-bezier(0.4,0,0.2,1);
+  position: relative;
+}
+@keyframes slideModal { from{opacity:0;transform:translateY(30px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+
+.modal-close {
+  position: sticky; top: 12px; left: calc(100% - 48px);
+  display: block;
+  width: 36px; height: 36px;
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1.2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 10;
+  margin: 12px 12px -48px auto;
+  transition: var(--transition);
+}
+.modal-close:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+.modal-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+
+.modal-gallery { padding: 2rem; }
+.gallery-main {
+  height: 260px;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7rem;
+  margin-bottom: 1rem;
+  transition: var(--transition);
+}
+.gallery-thumbs { display: flex; gap: 8px; }
+.gallery-thumb {
+  flex: 1; height: 64px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+.gallery-thumb.active { border-color: var(--primary); }
+.gallery-thumb:hover { transform: scale(1.05); }
+
+.modal-info { padding: 2rem; border-left: 1px solid var(--border); }
+.modal-category { font-size: 0.75rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+.modal-name { font-family: 'Playfair Display',serif; font-size: 1.7rem; font-weight: 700; margin-bottom: 8px; }
+.modal-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.modal-price { font-size: 2rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+.modal-price-old { font-size: 1rem; text-decoration: line-through; color: var(--text-light); }
+.modal-desc { color: var(--text-mid); line-height: 1.7; margin: 1rem 0; font-size: 0.95rem; }
+
+.modal-attrs { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.2rem; }
+.attr-row { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.attr-label { color: var(--text-light); min-width: 100px; }
+.attr-val { font-weight: 500; color: var(--text); }
+
+.modal-qty {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 1.2rem;
+}
+.qty-label { font-weight: 600; font-size: 0.9rem; }
+.qty-ctrl { display: flex; align-items: center; gap: 0; border: 1.5px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.qty-btn { width: 34px; height: 34px; border: none; background: var(--bg); cursor: pointer; font-size: 1.1rem; transition: var(--transition); }
+.qty-btn:hover { background: var(--purple-soft); }
+.qty-num { width: 40px; text-align: center; font-weight: 600; }
+
+.modal-actions { display: flex; gap: 10px; }
+.btn-modal-cart {
+  flex: 1; padding: 12px; border-radius: var(--radius-sm);
+  background: var(--primary); color: white;
+  border: none; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; transition: var(--transition);
+}
+.btn-modal-cart:hover { background: var(--primary-dark); }
+.btn-modal-wa {
+  padding: 12px 16px; border-radius: var(--radius-sm);
+  background: #25d366; color: white;
+  border: none; font-size: 1.2rem;
+  cursor: pointer; transition: var(--transition);
+}
+.btn-modal-wa:hover { background: #1ebe5d; }
+
+/* ===== REVIEWS IN MODAL ===== */
+.modal-reviews { padding: 1.5rem 2rem; border-top: 1px solid var(--border); }
+.reviews-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+.reviews-title { font-weight: 700; font-size: 1rem; }
+.review-avg { font-size: 2rem; font-weight: 700; color: var(--primary-dark); }
+
+.review-list { display: flex; flex-direction: column; gap: 1rem; }
+.review-item { background: var(--bg); border-radius: var(--radius-sm); padding: 1rem; }
+.review-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.review-name { font-weight: 600; font-size: 0.9rem; }
+.review-date { font-size: 0.78rem; color: var(--text-light); }
+.review-stars { margin-bottom: 6px; }
+.review-text { font-size: 0.88rem; color: var(--text-mid); line-height: 1.5; }
+
+.add-review { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+.add-review h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.8rem; }
+.star-picker { display: flex; gap: 4px; margin-bottom: 0.8rem; }
+.star-pick { font-size: 1.4rem; cursor: pointer; transition: var(--transition); filter: grayscale(1); }
+.star-pick.on { filter: grayscale(0); }
+.review-input { width: 100%; padding: 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem; resize: none; }
+.review-input:focus { outline: none; border-color: var(--primary); }
+.btn-review {
+  margin-top: 8px; padding: 8px 20px;
+  background: var(--primary); color: white;
+  border: none; border-radius: var(--radius-sm);
+  font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  transition: var(--transition);
+}
+.btn-review:hover { background: var(--primary-dark); }
+
+/* ===== CART SIDEBAR ===== */
+.cart-sidebar {
+  position: fixed; top: 0; right: -420px;
+  width: 400px; height: 100vh;
+  background: white;
+  box-shadow: -8px 0 40px rgba(92,107,192,0.15);
+  z-index: 3000;
+  display: flex; flex-direction: column;
+  transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.cart-sidebar.open { right: 0; }
+.cart-head {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-head h3 { font-size: 1.1rem; font-weight: 700; }
+.cart-close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-mid); transition: var(--transition); }
+.cart-close-btn:hover { color: var(--accent); }
+.cart-items { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.cart-empty { text-align: center; color: var(--text-light); padding: 3rem 1rem; }
+.cart-empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+.cart-item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--bg); border-radius: var(--radius-sm);
+  padding: 12px;
+}
+.cart-item-emoji { font-size: 2rem; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: white; border-radius: 8px; flex-shrink: 0; }
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-item-price { color: var(--primary-dark); font-weight: 700; font-size: 0.88rem; }
+.cart-item-qty { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.ciq-btn { background: var(--border); border: none; width: 22px; height: 22px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; transition: var(--transition); }
+.ciq-btn:hover { background: var(--purple-mid); color: white; }
+.ciq-num { font-size: 0.85rem; font-weight: 600; min-width: 18px; text-align: center; }
+.cart-item-remove { background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 1rem; transition: var(--transition); flex-shrink: 0; }
+.cart-item-remove:hover { color: var(--accent); }
+
+.cart-foot {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+}
+.cart-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; margin-bottom: 1rem; }
+.cart-total span:last-child { color: var(--primary-dark); }
+.btn-checkout {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white; border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+  transition: var(--transition);
+}
+.btn-checkout:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(92,107,192,0.3); }
+
+.cart-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 2999;
+  display: none;
+}
+.cart-overlay.open { display: block; }
+
+/* ===== TESTIMONIAL / REVIEWS SECTION ===== */
+.testimonials { padding: 80px 0; background: white; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+.testi-card {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  border: 1.5px solid var(--border);
+  transition: var(--transition);
+}
+.testi-card:hover { border-color: var(--primary-light); box-shadow: var(--shadow); transform: translateY(-4px); }
+.testi-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.testi-avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; font-weight: 700; color: white;
+  flex-shrink: 0;
+}
+.testi-name { font-weight: 700; font-size: 0.95rem; }
+.testi-loc { font-size: 0.8rem; color: var(--text-light); }
+.testi-stars { margin-bottom: 0.7rem; }
+.testi-text { color: var(--text-mid); font-size: 0.9rem; line-height: 1.6; }
+.testi-product { display: inline-block; margin-top: 0.8rem; font-size: 0.78rem; color: var(--primary); background: var(--purple-soft); padding: 3px 10px; border-radius: 50px; font-weight: 600; }
+
+/* ===== CONTACT ===== */
+.contact { padding: 80px 0; background: var(--bg); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+
+.contact-info-card {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  color: white;
+}
+.contact-info-card h3 { font-family: 'Playfair Display',serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
+.contact-info-card p { opacity: 0.8; font-size: 0.95rem; margin-bottom: 2rem; }
+.contact-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  margin-bottom: 1.4rem;
+}
+.contact-icon {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 1.1rem;
+}
+.contact-item-text strong { display: block; font-size: 0.8rem; opacity: 0.7; margin-bottom: 2px; }
+.contact-item-text span { font-size: 0.95rem; }
+
+.contact-form-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+}
+.contact-form-card h3 { font-weight: 700; font-size: 1.2rem; margin-bottom: 1.5rem; }
+.form-group { margin-bottom: 1.2rem; }
+.form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; }
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem; font-family: inherit;
+  transition: var(--transition);
+  background: var(--bg);
+}
+.form-control:focus { outline: none; border-color: var(--primary); background: white; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--text);
+  color: white;
+  padding: 3rem 0 1.5rem;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2rem; }
+.footer-brand .logo { color: white; margin-bottom: 0.8rem; display: block; }
+.footer-brand p { color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.6; }
+.footer-col h4 { font-weight: 700; margin-bottom: 1rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.7); }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.5rem; }
+.footer-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem; transition: var(--transition); }
+.footer-col ul li a:hover { color: white; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+.footer-bottom p { color: rgba(255,255,255,0.4); font-size: 0.85rem; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 110px; right: 24px;
+  background: white;
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.9rem; font-weight: 500;
+  z-index: 5000;
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  border-left: 4px solid var(--primary);
+}
+.toast.show { transform: translateX(0); }
+.toast-icon { font-size: 1.2rem; }
+
+/* ===== WHATSAPP FLOAT ===== */
+.whatsapp-float {
+  position: fixed; bottom: 32px; right: 32px;
+  width: 56px; height: 56px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  z-index: 999;
+  text-decoration: none;
+  transition: var(--transition);
+  animation: pulse-wa 2.5s infinite;
+}
+.whatsapp-float:hover { transform: scale(1.1); background: #128c7e; }
+@keyframes pulse-wa {
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4)}
+  50%{box-shadow:0 4px 32px rgba(37,211,102,0.7)}
+}
+
+/* ===== SCROLL TO TOP ===== */
+.scroll-top {
+  position: fixed; bottom: 32px; right: 100px;
+  width: 44px; height: 44px;
+  background: var(--primary);
+  color: white; border: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1rem;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  z-index: 999;
+  opacity: 0; pointer-events: none;
+}
+.scroll-top.visible { opacity: 1; pointer-events: auto; }
+.scroll-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-links {
+    display: none; position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: white;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { color: var(--text); }
+  .hero h1 { font-size: 2rem; }
+  .hero-stats { gap: 1.5rem; }
+  .modal-body { grid-template-columns: 1fr; }
+  .modal-info { border-left: none; border-top: 1px solid var(--border); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .cart-sidebar { width: 100%; right: -100%; }
+  .products-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+}
+@media (max-width: 480px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .hero-btns { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader"><div class="loader-ring"></div></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>🛒 Keranjang Belanja</h3>
+    <button class="cart-close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Keranjang masih kosong.<br>Yuk pilih produk favoritmu!</p>
+    </div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">Rp 0</span></div>
+    <button class="btn-checkout" onclick="checkout()">Checkout via WhatsApp 💬</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span id="toastMsg">Produk ditambahkan!</span>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <nav>
+    <div class="logo">UMKM<span>Jaya</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#products">Produk</a></li>
+      <li><a href="#reviews">Ulasan</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Keranjang
+        <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </button>
+      <div class="hamburger" id="hamburger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-blob hero-blob-3"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">🇮🇩 Produk Lokal Terbaik Indonesia</div>
+      <h1>Belanja <span>UMKM Jaya</span><br>Kualitas Asli Nusantara</h1>
+      <p>Produk berkualitas tinggi dengan harga terjangkau, langsung dari tangan para pengrajin dan pelaku UMKM lokal terbaik.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">Lihat Produk ✨</a>
+        <a href="#contact" class="btn-ghost">Hubungi Kami</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Produk</div></div>
+        <div class="stat"><div class="stat-num">1.2K+</div><div class="stat-label">Pelanggan</div></div>
+        <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Koleksi Kami</div>
+      <h2 class="section-title">Produk Unggulan</h2>
+      <p class="section-sub">Temukan produk terbaik pilihan kami, handmade & berkualitas tinggi</p>
+    </div>
+
+    <!-- SEARCH & FILTER -->
+    <div class="search-filter-bar reveal">
+      <div class="search-wrap">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="text" id="searchInput" placeholder="Cari produk... (cth: batik, madu, tas)" oninput="filterProducts()">
+      </div>
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" onclick="setCategory('semua', this)">Semua</button>
+        <button class="chip" onclick="setCategory('fashion', this)">👗 Fashion</button>
+        <button class="chip" onclick="setCategory('kerajinan', this)">🏺 Kerajinan</button>
+        <button class="chip" onclick="setCategory('makanan', this)">🍯 Makanan</button>
+        <button class="chip" onclick="setCategory('furniture', this)">🛋️ Furniture</button>
+        <button class="chip" onclick="setCategory('aksesori', this)">💍 Aksesori</button>
+      </div>
+      <div class="sort-row">
+        <p class="results-count">Menampilkan <span id="resultCount">0</span> produk</p>
+        <select id="sortSelect" onchange="filterProducts()">
+          <option value="default">Urutan Default</option>
+          <option value="price-asc">Harga: Terendah</option>
+          <option value="price-desc">Harga: Tertinggi</option>
+          <option value="rating">Rating Tertinggi</option>
+          <option value="name">Nama A-Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="no-results" id="noResults">😔 Produk tidak ditemukan. Coba kata kunci lain.</div>
+  </div>
+</section>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-reviews" id="modalReviews"></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" class="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Ulasan Pelanggan</div>
+      <h2 class="section-title">Apa Kata Mereka?</h2>
+      <p class="section-sub">Ribuan pelanggan puas dengan produk UMKM Jaya</p>
+    </div>
+    <div class="testimonials-grid" id="testiGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Kontak Kami</div>
+      <h2 class="section-title">Ada Pertanyaan?</h2>
+      <p class="section-sub">Kami siap membantu Anda kapan saja</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info-card">
+        <h3>Hubungi UMKM Jaya</h3>
+        <p>Kami senang mendengar dari Anda. Hubungi kami melalui salah satu saluran berikut.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text"><strong>Alamat</strong><span>Jl. Gading Rejo No. 123, Pringsewu, Lampung</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text"><strong>Telepon / WhatsApp</strong><span>+62 812-3456-7890</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-item-text"><strong>Email</strong><span>umkmjaya@gmail.com</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-item-text"><strong>Jam Operasional</strong><span>Senin–Sabtu, 08.00–17.00 WIB</span></div>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <h3>Kirim Pesan</h3>
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap</label>
+          <input class="form-control" type="text" placeholder="Masukkan nama lengkap" id="cName">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-control" type="email" placeholder="email@contoh.com" id="cEmail">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nomor WhatsApp</label>
+          <input class="form-control" type="tel" placeholder="+62 8xx-xxxx-xxxx" id="cWa">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pesan</label>
+          <textarea class="form-control" rows="4" placeholder="Tulis pesan Anda..." id="cMsg"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%" onclick="submitContact()">Kirim Pesan ✉️</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">UMKM<span style="color:#ffb3b3">Jaya</span></span>
+        <p>Mendukung pelaku UMKM lokal Indonesia dengan menghadirkan produk berkualitas tinggi ke tangan Anda.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#products">Produk</a></li>
+          <li><a href="#reviews">Ulasan</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kategori</h4>
+        <ul>
+          <li><a href="#">Fashion</a></li>
+          <li><a href="#">Kerajinan</a></li>
+          <li><a href="#">Makanan</a></li>
+          <li><a href="#">Furniture</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 UMKM Jaya. Semua hak dilindungi.</p>
+      <p>Dibuat dengan ❤️ untuk UMKM Indonesia</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/6281234567890" class="whatsapp-float" target="_blank" title="Chat WhatsApp">💬</a>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ===== DATA PRODUK ===== */
+const products = [
+  {
+    id:1, name:'Baju Batik Modern', category:'fashion', price:150000, oldPrice:200000,
+    emoji:'👕', badge:'popular', rating:4.8, reviews:128,
+    desc:'Batik asli Indonesia dengan desain modern dan kontemporer. Dibuat dari kain katun premium yang nyaman dipakai sehari-hari maupun acara formal.',
+    attrs:{Bahan:'Katun Premium 100%', Ukuran:'S, M, L, XL, XXL', Asal:'Yogyakarta', Stok:'Tersedia'},
+    gallery:['👕','🧥','👔'],
+    colors:['#f093fb','#f5576c'],
+    productReviews:[
+      {name:'Rina S.', loc:'Jakarta', stars:5, date:'10 Apr 2025', text:'Kualitas batiknya sangat bagus! Warnanya tidak pudar meski sudah dicuci berkali-kali. Recommended!'},
+      {name:'Budi H.', loc:'Surabaya', stars:5, date:'28 Mar 2025', text:'Pakainya nyaman banget, bahannya adem. Desainnya juga modern, cocok dipakai ke kantor.'},
+      {name:'Sari W.', loc:'Bandung', stars:4, date:'15 Mar 2025', text:'Cantik sekali! Hanya saja ukurannya sedikit kecil dari perkiraan. Overall memuaskan.'}
+    ]
+  },
+  {
+    id:2, name:'Tas Anyaman Rotan', category:'kerajinan', price:250000, oldPrice:320000,
+    emoji:'👜', badge:'new', rating:4.9, reviews:86,
+    desc:'Tas tangan eksklusif handmade dari rotan pilihan berkualitas tinggi. Dianyam langsung oleh pengrajin terampil dari Cirebon dengan teknik tradisional.',
+    attrs:{Material:'Rotan Alam', Dimensi:'30x12x22 cm', Asal:'Cirebon', Stok:'Terbatas'},
+    gallery:['👜','🧺','👝'],
+    colors:['#4facfe','#00f2fe'],
+    productReviews:[
+      {name:'Dewi P.', loc:'Bali', stars:5, date:'20 Apr 2025', text:'Tasku sudah tiba dan sangat cantik! Anyamannya rapi dan bahan rotannya kuat. Banyak yang compliment!'},
+      {name:'Maya L.', loc:'Medan', stars:5, date:'5 Apr 2025', text:'Sangat puas! Tas ini unik dan instagramable banget. Pengirimannya juga cepat dan aman.'}
+    ]
+  },
+  {
+    id:3, name:'Madu Murni Asli', category:'makanan', price:75000, oldPrice:null,
+    emoji:'🍯', badge:null, rating:4.7, reviews:210,
+    desc:'Madu alami 100% tanpa pemanis buatan atau pengawet. Dipanen langsung dari peternakan lebah di lereng Gunung Merapi. Kaya manfaat untuk kesehatan.',
+    attrs:{Isi:'500 ml', Jenis:'Madu Klanceng', Asal:'Gunung Merapi', Kadaluarsa:'2 Tahun'},
+    gallery:['🍯','🌸','🐝'],
+    colors:['#f6d365','#fda085'],
+    productReviews:[
+      {name:'Anton K.', loc:'Semarang', stars:5, date:'15 Apr 2025', text:'Madunya asli banget, tidak terlalu manis. Saya pakai untuk campuran minuman pagi hari. Mantap!'},
+      {name:'Lina M.', loc:'Yogyakarta', stars:4, date:'1 Apr 2025', text:'Rasanya enak dan terasa bedanya dengan madu biasa. Kemasan juga cantik.'},
+      {name:'Hendra S.', loc:'Surakarta', stars:5, date:'20 Mar 2025', text:'Sudah beli 3 kali, selalu memuaskan. Untuk anak-anak juga aman.'}
+    ]
+  },
+  {
+    id:4, name:'Kursi Kayu Jati', category:'furniture', price:1250000, oldPrice:1500000,
+    emoji:'🛋️', badge:'popular', rating:4.9, reviews:54,
+    desc:'Furniture kursi kayu jati solid pilihan, dibuat dengan teknik ukir tradisional Jepara. Tahan lama, kokoh, dan memiliki estetika klasik yang tidak lekang oleh waktu.',
+    attrs:{Kayu:'Jati Grade A', Dimensi:'60x55x85 cm', Asal:'Jepara', Garansi:'5 Tahun'},
+    gallery:['🛋️','🪑','🏡'],
+    colors:['#a8edea','#fed6e3'],
+    productReviews:[
+      {name:'Pak Susanto', loc:'Jakarta Selatan', stars:5, date:'8 Apr 2025', text:'Kualitasnya luar biasa! Kayu jatinya solid dan ukiran detailnya sangat indah. Worth the price!'},
+      {name:'Bu Ratna', loc:'Tangerang', stars:5, date:'25 Mar 2025', text:'Akhirnya kursi impian saya ada! Pengirimannya hati-hati dan tidak ada yang rusak.'}
+    ]
+  },
+  {
+    id:5, name:'Gelang Perak Bali', category:'aksesori', price:185000, oldPrice:220000,
+    emoji:'💍', badge:'new', rating:4.8, reviews:73,
+    desc:'Gelang perak asli buatan pengrajin Bali dengan motif ukiran tradisional yang memukau. Dilapisi perak 925 untuk ketahanan dan kilau yang terjaga.',
+    attrs:{Material:'Perak 925', Diameter:'7 cm', Asal:'Celuk, Bali', Garansi:'1 Tahun'},
+    gallery:['💍','✨','💎'],
+    colors:['#e0c3fc','#8ec5fc'],
+    productReviews:[
+      {name:'Anisa R.', loc:'Denpasar', stars:5, date:'18 Apr 2025', text:'Gelangnya cantik sekali! Kilauannya indah dan tidak mudah pudar. Hadiah sempurna.'},
+      {name:'Citra N.', loc:'Surabaya', stars:4, date:'3 Apr 2025', text:'Suka banget designnya! Unik dan terasa mewah di tangan.'}
+    ]
+  },
+  {
+    id:6, name:'Kopi Arabika Toraja', category:'makanan', price:95000, oldPrice:null,
+    emoji:'☕', badge:'popular', rating:4.9, reviews:165,
+    desc:'Kopi arabika single origin dari pegunungan Toraja, Sulawesi Selatan. Diproses secara natural untuk menghasilkan cita rasa fruity dan floral yang khas.',
+    attrs:{Berat:'250 gr', Proses:'Natural', Asal:'Toraja, Sulsel', Roast:'Medium'},
+    gallery:['☕','🫘','🏔️'],
+    colors:['#c79081','#dfa579'],
+    productReviews:[
+      {name:'Fajar D.', loc:'Makassar', stars:5, date:'22 Apr 2025', text:'Ini kopi terbaik yang pernah saya coba! Aromanya harum dan rasanya kompleks. Pecinta kopi wajib coba!'},
+      {name:'Reza M.', loc:'Bandung', stars:5, date:'10 Apr 2025', text:'Sudah langganan beli disini. Kualitasnya konsisten dan packagingnya bagus.'},
+      {name:'Yuni A.', loc:'Jakarta', stars:5, date:'2 Apr 2025', text:'Beli untuk hadiah suami, beliau sangat suka! Pasti pesan lagi.'}
+    ]
+  },
+  {
+    id:7, name:'Sarung Tenun NTT', category:'fashion', price:320000, oldPrice:400000,
+    emoji:'🧣', badge:null, rating:4.7, reviews:41,
+    desc:'Sarung tenun ikat asli Nusa Tenggara Timur, ditenun manual oleh pengrajin lokal. Motif khas NTT yang kaya makna budaya dan tradisi leluhur.',
+    attrs:{Bahan:'Katun & Benang Sutera', Ukuran:'200x100 cm', Asal:'Flores, NTT', Teknik:'Tenun Ikat'},
+    gallery:['🧣','🌺','🎨'],
+    colors:['#fd7043','#ff8a65'],
+    productReviews:[
+      {name:'Maria F.', loc:'Kupang', stars:5, date:'12 Apr 2025', text:'Bangga bisa pakai tenun NTT kualitas terbaik! Motifnya autentik dan warnanya kuat.'},
+      {name:'Thomas H.', loc:'Ende', stars:4, date:'28 Mar 2025', text:'Kualitas tenunannya sangat bagus. Saya belikan untuk oleh-oleh, keluarga suka semua.'}
+    ]
+  },
+  {
+    id:8, name:'Wayang Kulit Mini', category:'kerajinan', price:450000, oldPrice:null,
+    emoji:'🎭', badge:'new', rating:5.0, reviews:28,
+    desc:'Wayang kulit miniatur buatan pengrajin ahli Solo, terbuat dari kulit kerbau berkualitas yang diukir dan diwarnai dengan cat tradisional. Cocok untuk dekorasi.',
+    attrs:{Material:'Kulit Kerbau', Ukuran:'30x15 cm', Asal:'Solo, Jawa Tengah', Finishing:'Cat Natural'},
+    gallery:['🎭','🎪','🏛️'],
+    colors:['#a18cd1','#fbc2eb'],
+    productReviews:[
+      {name:'Bambang W.', loc:'Solo', stars:5, date:'19 Apr 2025', text:'Detailnya luar biasa! Ini seni asli yang patut dilestarikan. Saya pajang di ruang tamu, keren banget.'},
+      {name:'Hana S.', loc:'Yogyakarta', stars:5, date:'5 Apr 2025', text:'Memesannya mudah dan pengirimannya sangat aman. Wujudnya melebihi ekspektasi!'}
+    ]
+  }
+];
+
+/* ===== GLOBAL STATE ===== */
+let cart = JSON.parse(localStorage.getItem('umkm_cart')||'[]');
+let activeCategory = 'semua';
+let currentModalId = null;
+let modalQty = 1;
+let selectedStars = 0;
+
+/* ===== INIT ===== */
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{ document.getElementById('preloader').classList.add('hide'); }, 800);
+  renderProducts();
+  renderTestimonials();
+  updateCartUI();
+  initScrollReveal();
+  initScrollEvents();
+});
+
+/* ===== SCROLL EVENTS ===== */
+function initScrollEvents() {
+  window.addEventListener('scroll', ()=>{
+    const h = document.getElementById('header');
+    if(window.scrollY > 60) h.classList.add('scrolled'); else h.classList.remove('scrolled');
+    const st = document.getElementById('scrollTop');
+    if(window.scrollY > 400) st.classList.add('visible'); else st.classList.remove('visible');
+  });
+}
+
+function initScrollReveal() {
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+/* ===== NAV ===== */
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+/* ===== RENDER PRODUCTS ===== */
+function renderProducts(list) {
+  const grid = document.getElementById('productsGrid');
+  const noRes = document.getElementById('noResults');
+  const items = list !== undefined ? list : products;
+  document.getElementById('resultCount').textContent = items.length;
+  if(items.length === 0) { grid.innerHTML=''; noRes.style.display='block'; return; }
+  noRes.style.display = 'none';
+  grid.innerHTML = items.map((p,i) => {
+    const cartItem = cart.find(c=>c.id===p.id);
+    const inCart = !!cartItem;
+    return `
+    <div class="product-card reveal" style="animation-delay:${i*0.07}s" onclick="openModal(${p.id})">
+      <div class="product-img-wrap">
+        <div class="product-emoji-bg" style="background:linear-gradient(135deg,${p.colors[0]},${p.colors[1]})">${p.emoji}</div>
+        ${p.badge ? `<div class="product-badge ${p.badge}">${p.badge==='popular'?'🔥 Terlaris':p.badge==='new'?'✨ Baru':p.badge}</div>` : ''}
+        <button class="wishlist-btn" onclick="event.stopPropagation();toggleWish(this)" title="Wishlist">🤍</button>
+      </div>
+      <div class="thumb-strip">
+        ${p.gallery.map((g,gi)=>`<div class="thumb ${gi===0?'active':''}" onclick="event.stopPropagation();switchThumb(this,'${g}','${p.colors[0]}','${p.colors[1]}')">${g}</div>`).join('')}
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc.substring(0,80)}...</p>
+        <div class="stars">
+          ${renderStars(p.rating)}
+          <span class="rating-count">(${p.reviews})</span>
+        </div>
+        <div class="product-footer">
+          <div>
+            <span class="product-price">${fmt(p.price)}</span>
+            ${p.oldPrice ? `<span class="product-price-old">${fmt(p.oldPrice)}</span>` : ''}
+          </div>
+          <button class="add-cart-btn ${inCart?'added':''}" onclick="event.stopPropagation();addToCart(${p.id})">
+            ${inCart ? '✓ Ditambah' : '+ Keranjang'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  // Re-observe reveal
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:0.05});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+function renderStars(r, big=false) {
+  let s = '';
+  for(let i=1;i<=5;i++) s+=`<span class="star${i>r?' empty':''}">${big?'⭐':'★'}</span>`;
+  return s;
+}
+
+function fmt(n) {
+  return 'Rp ' + n.toLocaleString('id-ID');
+}
+
+/* ===== FILTER & SEARCH ===== */
+function setCategory(cat, el) {
+  activeCategory = cat;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  filterProducts();
+}
+
+function filterProducts() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const sort = document.getElementById('sortSelect').value;
+  let res = products.filter(p => {
+    const matchCat = activeCategory === 'semua' || p.category === activeCategory;
+    const matchQ = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  if(sort === 'price-asc') res.sort((a,b)=>a.price-b.price);
+  else if(sort === 'price-desc') res.sort((a,b)=>b.price-a.price);
+  else if(sort === 'rating') res.sort((a,b)=>b.rating-a.rating);
+  else if(sort === 'name') res.sort((a,b)=>a.name.localeCompare(b.name));
+  renderProducts(res);
+}
+
+/* ===== THUMBNAIL SWITCH ===== */
+function switchThumb(el, emoji, c1, c2) {
+  const card = el.closest('.product-card');
+  card.querySelector('.product-emoji-bg').textContent = emoji;
+  card.querySelector('.product-emoji-bg').style.background = `linear-gradient(135deg,${c1},${c2})`;
+  card.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ===== WISHLIST ===== */
+function toggleWish(btn) {
+  const isActive = btn.classList.toggle('active');
+  btn.textContent = isActive ? '❤️' : '🤍';
+  showToast(isActive ? '❤️' : '💔', isActive ? 'Ditambahkan ke wishlist!' : 'Dihapus dari wishlist');
+}
+
+/* ===== CART ===== */
+function addToCart(id, qty=1) {
+  const p = products.find(x=>x.id===id);
+  const existing = cart.find(c=>c.id===id);
+  if(existing) existing.qty += qty;
+  else cart.push({id, name:p.name, price:p.price, emoji:p.emoji, qty});
+  saveCart();
+  updateCartUI();
+  renderProducts(getCurrentList());
+  showToast('🛒', `${p.name} ditambahkan ke keranjang!`);
+}
+
+function getCurrentList() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const sort = document.getElementById('sortSelect').value;
+  let res = products.filter(p => {
+    const matchCat = activeCategory === 'semua' || p.category === activeCategory;
+    const matchQ = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  if(sort === 'price-asc') res.sort((a,b)=>a.price-b.price);
+  else if(sort === 'price-desc') res.sort((a,b)=>b.price-a.price);
+  else if(sort === 'rating') res.sort((a,b)=>b.rating-a.rating);
+  else if(sort === 'name') res.sort((a,b)=>a.name.localeCompare(b.name));
+  return res;
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c=>c.id!==id);
+  saveCart(); updateCartUI(); renderCartItems();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) { removeFromCart(id); return; }
+  saveCart(); updateCartUI(); renderCartItems();
+}
+
+function saveCart() { localStorage.setItem('umkm_cart', JSON.stringify(cart)); }
+
+function updateCartUI() {
+  const total = cart.reduce((s,c)=>s+c.qty,0);
+  const countEl = document.getElementById('cartCount');
+  if(total > 0) { countEl.style.display='flex'; countEl.textContent=total; }
+  else { countEl.style.display='none'; }
+  const totalPrice = cart.reduce((s,c)=>s+c.qty*c.price,0);
+  document.getElementById('cartTotal').textContent = fmt(totalPrice);
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const el = document.getElementById('cartItems');
+  if(cart.length === 0) {
+    el.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Keranjang masih kosong.<br>Yuk pilih produk favoritmu!</p></div>`;
+    return;
+  }
+  el.innerHTML = cart.map(c=>`
+    <div class="cart-item">
+      <div class="cart-item-emoji">${c.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${c.name}</div>
+        <div class="cart-item-price">${fmt(c.price)}</div>
+        <div class="cart-item-qty">
+          <button class="ciq-btn" onclick="changeQty(${c.id},-1)">−</button>
+          <span class="ciq-num">${c.qty}</span>
+          <button class="ciq-btn" onclick="changeQty(${c.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${c.id})" title="Hapus">✕</button>
+    </div>
+  `).join('');
+}
+
+function toggleCart() { document.getElementById('cartSidebar').classList.toggle('open'); document.getElementById('cartOverlay').classList.toggle('open'); }
+function closeCart() { document.getElementById('cartSidebar').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); }
+
+function checkout() {
+  if(cart.length === 0) { showToast('❗','Keranjang masih kosong!'); return; }
+  const lines = cart.map(c=>`• ${c.name} x${c.qty} = ${fmt(c.price*c.qty)}`).join('%0A');
+  const total = fmt(cart.reduce((s,c)=>s+c.qty*c.price,0));
+  const msg = `Halo UMKM Jaya! Saya ingin memesan:%0A%0A${lines}%0A%0A*Total: ${total}*%0A%0ATerima kasih!`;
+  window.open(`https://wa.me/6281234567890?text=${msg}`, '_blank');
+}
+
+/* ===== MODAL ===== */
+function openModal(id) {
+  const p = products.find(x=>x.id===id);
+  currentModalId = id;
+  modalQty = 1;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-gallery">
+      <div class="gallery-main" id="galleryMain" style="background:linear-gradient(135deg,${p.colors[0]},${p.colors[1]})">${p.emoji}</div>
+      <div class="gallery-thumbs">
+        ${p.gallery.map((g,i)=>`
+          <div class="gallery-thumb ${i===0?'active':''}" style="background:linear-gradient(135deg,${p.colors[0]}88,${p.colors[1]}88)" onclick="switchGallery(this,'${g}','${p.colors[0]}','${p.colors[1]}')">${g}</div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="modal-info">
+      <div class="modal-category">${p.category}</div>
+      <h2 class="modal-name">${p.name}</h2>
+      <div class="modal-rating">
+        ${renderStars(p.rating)} <span style="font-size:.9rem;color:var(--text-light)">(${p.reviews} ulasan)</span>
+        ${p.badge ? `<span class="product-badge ${p.badge}" style="position:static;margin-left:4px">${p.badge==='popular'?'🔥 Terlaris':'✨ Baru'}</span>` : ''}
+      </div>
+      <div class="modal-price">${fmt(p.price)}${p.oldPrice ? `<span class="modal-price-old">${fmt(p.oldPrice)}</span>` : ''}</div>
+      <p class="modal-desc">${p.desc}</p>
+      <div class="modal-attrs">
+        ${Object.entries(p.attrs).map(([k,v])=>`
+          <div class="attr-row"><span class="attr-label">${k}</span><span class="attr-val">${v}</span></div>
+        `).join('')}
+      </div>
+      <div class="modal-qty">
+        <span class="qty-label">Jumlah:</span>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeModalQty(-1)">−</button>
+          <span class="qty-num" id="modalQtyNum">1</span>
+          <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+        </div>
+        <span style="color:var(--text-light);font-size:.85rem">= ${fmt(p.price)}</span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-modal-cart" onclick="addToCartFromModal()">🛒 Tambah ke Keranjang</button>
+        <button class="btn-modal-wa" onclick="buyNowWa(${p.id})" title="Beli via WhatsApp">💬</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('modalReviews').innerHTML = renderModalReviews(p);
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderModalReviews(p) {
+  return `
+    <div class="reviews-header">
+      <span class="reviews-title">💬 Ulasan Pembeli (${p.reviews})</span>
+      <span class="review-avg">${p.rating}★</span>
+    </div>
+    <div class="review-list">
+      ${p.productReviews.map(r=>`
+        <div class="review-item">
+          <div class="review-top">
+            <span class="review-name">${r.name} <span style="color:var(--text-light);font-size:.8rem">• ${r.loc}</span></span>
+            <span class="review-date">${r.date}</span>
+          </div>
+          <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+          <p class="review-text">${r.text}</p>
+        </div>
+      `).join('')}
+    </div>
+    <div class="add-review">
+      <h4>✍️ Tulis Ulasanmu</h4>
+      <div class="star-picker" id="starPicker">
+        ${'⭐'.repeat(5).split('').map((_,i)=>`<span class="star-pick" data-v="${i+1}" onclick="pickStar(${i+1})">⭐</span>`).join('')}
+      </div>
+      <textarea class="review-input" id="reviewText" rows="3" placeholder="Ceritakan pengalaman belanjamu..."></textarea>
+      <button class="btn-review" onclick="submitReview()">Kirim Ulasan</button>
+    </div>
+  `;
+}
+
+function switchGallery(el, emoji, c1, c2) {
+  document.getElementById('galleryMain').textContent = emoji;
+  document.getElementById('galleryMain').style.background = `linear-gradient(135deg,${c1},${c2})`;
+  document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function changeModalQty(d) {
+  modalQty = Math.max(1, modalQty + d);
+  document.getElementById('modalQtyNum').textContent = modalQty;
+  const p = products.find(x=>x.id===currentModalId);
+  document.querySelector('.modal-qty span:last-child').textContent = '= ' + fmt(p.price * modalQty);
+}
+
+function addToCartFromModal() {
+  addToCart(currentModalId, modalQty);
+  const btn = document.querySelector('.btn-modal-cart');
+  btn.textContent = '✓ Ditambahkan!';
+  btn.style.background = '#43a047';
+  setTimeout(()=>{ btn.textContent='🛒 Tambah ke Keranjang'; btn.style.background=''; }, 2000);
+}
+
+function buyNowWa(id) {
+  const p = products.find(x=>x.id===id);
+  const msg = `Halo UMKM Jaya! Saya ingin membeli *${p.name}* sebanyak ${modalQty} pcs.%0ATotal: ${fmt(p.price * modalQty)}%0AMohon info ketersediaan dan cara pemesanan. Terima kasih!`;
+  window.open(`https://wa.me/6281234567890?text=${msg}`, '_blank');
+}
+
+function closeModal() {
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) { if(e.target.id==='productModal') closeModal(); }
+
+/* ===== REVIEWS ===== */
+function pickStar(val) {
+  selectedStars = val;
+  document.querySelectorAll('.star-pick').forEach((s,i)=>{
+    s.classList.toggle('on', i < val);
+  });
+}
+
+function submitReview() {
+  const text = document.getElementById('reviewText').value.trim();
+  if(!selectedStars) { showToast('⚠️','Pilih rating bintang dulu!'); return; }
+  if(!text) { showToast('⚠️','Tulis ulasanmu dulu!'); return; }
+  const p = products.find(x=>x.id===currentModalId);
+  p.productReviews.unshift({name:'Anda', loc:'Pembeli Baru', stars:selectedStars, date:'Baru saja', text});
+  p.reviews += 1;
+  document.getElementById('modalReviews').innerHTML = renderModalReviews(p);
+  selectedStars = 0;
+  showToast('⭐','Ulasanmu berhasil dikirim!');
+}
+
+/* ===== TESTIMONIALS ===== */
+const testimonials = [
+  {name:'Rina S.', loc:'Jakarta', avatar:'👩', color:'#e91e63', stars:5, text:'Produk-produknya berkualitas banget! Saya sudah beli batik dan tas rotan, keduanya memuaskan. Pengiriman cepat!', product:'Baju Batik & Tas Rotan'},
+  {name:'Budi H.', loc:'Surabaya', avatar:'👨', color:'#1976d2', stars:5, text:'Kopi Arabika Torajanya enak banget! Aromanya harum dan rasanya mantap. Sudah langganan 3 bulan ini.', product:'Kopi Arabika Toraja'},
+  {name:'Dewi P.', loc:'Bali', avatar:'👩‍🦱', color:'#7b1fa2', stars:5, text:'Gelang peraknya cantik sekali, banyak yang tanya beli di mana. Kualitas perak asli dan pengerjaan rapi.', product:'Gelang Perak Bali'},
+  {name:'Anton K.', loc:'Semarang', avatar:'👨‍💼', color:'#388e3c', stars:5, text:'Madunya asli, saya bisa bedakan dari madu palsu. Keluarga saya suka sekali, selalu beli di sini.', product:'Madu Murni Asli'},
+  {name:'Anisa R.', loc:'Bandung', avatar:'👧', color:'#f57c00', stars:5, text:'Wayang kulitnya detailnya luar biasa! Sudah jadi dekorasi rumah saya dan semua tamu kagum.', product:'Wayang Kulit Mini'},
+  {name:'Pak Susanto', loc:'Jakarta Selatan', avatar:'👴', color:'#5c6bc0', stars:5, text:'Kursi jatinya sangat solid dan ukirannya halus. Sudah 2 tahun dipakai, kualitasnya terjaga. Puas!', product:'Kursi Kayu Jati'},
+];
+
+function renderTestimonials() {
+  document.getElementById('testiGrid').innerHTML = testimonials.map((t,i)=>`
+    <div class="testi-card reveal" style="animation-delay:${i*0.1}s">
+      <div class="testi-top">
+        <div class="testi-avatar" style="background:${t.color}">${t.avatar}</div>
+        <div><div class="testi-name">${t.name}</div><div class="testi-loc">📍 ${t.loc}</div></div>
+      </div>
+      <div class="testi-stars">${'★'.repeat(t.stars)}</div>
+      <p class="testi-text">"${t.text}"</p>
+      <span class="testi-product">🛍️ ${t.product}</span>
+    </div>
+  `).join('');
+}
+
+/* ===== CONTACT ===== */
+function submitContact() {
+  const n = document.getElementById('cName').value.trim();
+  const e = document.getElementById('cEmail').value.trim();
+  const w = document.getElementById('cWa').value.trim();
+  const m = document.getElementById('cMsg').value.trim();
+  if(!n || !e || !w || !m) { showToast('⚠️','Lengkapi semua field dulu!'); return; }
+  const msg = `Halo UMKM Jaya!%0ANama: ${n}%0AEmail: ${e}%0APesan: ${m}`;
+  window.open(`https://wa.me/6281234567890?text=${msg}`, '_blank');
+  document.getElementById('cName').value='';
+  document.getElementById('cEmail').value='';
+  document.getElementById('cWa').value='';
+  document.getElementById('cMsg').value='';
+  showToast('✅','Pesan berhasil dikirim!');
+}
+
+/* ===== TOAST ===== */
+function showToast(icon, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastIcon').textContent = icon;
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+/* ===== SMOOTH SCROLL ===== */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) { target.scrollIntoView({behavior:'smooth'}); document.getElementById('navLinks').classList.remove('open'); }
+  });
+});
+</script>
+</body>
+</html>
